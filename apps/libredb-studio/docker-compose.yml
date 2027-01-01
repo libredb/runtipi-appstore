@@ -1,8 +1,10 @@
 services:
   libredb-studio:
-    image: 'libredb/libredb-studio:0.18.2'
+    image: 'libredb/libredb-studio:2.9.0'
     environment:
       - ADMIN_PASSWORD=${LIBREDB_STUDIO_ADMIN_PASSWORD}
+      - STORAGE_PROVIDER=sqlite
+      - AUTH_COOKIE_SECURE=false
     volumes:
       - ${APP_DATA_DIR}/data:/app/data
     x-runtipi:
