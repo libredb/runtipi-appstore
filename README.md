@@ -19,21 +19,17 @@ Requires Runtipi v4.5.0 or above.
 
 ## What is in the app
 
-Eighteen built in drivers reach forty six named engines. PostgreSQL, MySQL,
-Oracle, SQL Server, SQLite, libSQL, DuckDB, MongoDB, Redis, Couchbase,
-ClickHouse, Apache Druid, Elasticsearch, OpenSearch, Apache Trino, Apache
-Cassandra, Prometheus and Apache Kafka have their own driver. Twenty eight more
-engines speak one of those wire protocols, among them TiDB, MariaDB,
-CockroachDB, TimescaleDB, Citus, Valkey, ScyllaDB and Redpanda.
+LibreDB Studio connects to more than forty database engines, among them PostgreSQL,
+MySQL, Oracle, SQL Server, SQLite, MongoDB, Redis and ClickHouse.
 
-Full details, including which screen works on which engine, are in
+More is in
 [apps/libredb-studio/metadata/description.md](apps/libredb-studio/metadata/description.md).
 
 ## Install details
 
 | Item | Value |
 |---|---|
-| Image | `libredb/libredb-studio:0.17.0`, amd64 and arm64 |
+| Image | `libredb/libredb-studio:2.9.0`, amd64 and arm64 |
 | Port inside the container | 3000 |
 | Default port on the host | 8547 |
 | Data folder | `/app/data`, mounted from the app's data directory |

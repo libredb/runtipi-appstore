@@ -1,6 +1,6 @@
 # LibreDB Studio
 
-Self-hosted browser based SQL IDE for 54 database engines.
+Self-hosted browser based SQL IDE for more than 40 database engines.
 
 LibreDB Studio is an open source database editor under the MIT licence that you
 run on your own server and use from a browser. There is no desktop client: the
@@ -10,47 +10,11 @@ to the internet.
 
 ## Engines
 
-Twenty seven built in drivers: PostgreSQL, MySQL, Oracle, Db2 LUW, SQL Server,
-SQLite, libSQL, DuckDB, MongoDB, Redis, Couchbase, ClickHouse, Apache Druid,
-Elasticsearch, OpenSearch, Apache Trino, Databend, Apache Cassandra, Prometheus,
-Apache Kafka, etcd, Neo4j, Milvus, Qdrant, InfluxDB (InfluxQL), InfluxDB 3 (SQL)
-and Oxia.
-
-Beyond those, twenty seven more engines have no driver of their own but speak the
-wire protocol of one of ours, which is how twenty seven drivers reach fifty four
-named engines. Among them: MariaDB, Percona Server for MySQL, Percona Distribution
-for PostgreSQL, TiDB, Vitess, OceanBase, SingleStore, StarRocks, Apache Doris,
-CockroachDB, TimescaleDB, Citus, YugabyteDB, Materialize, RisingWave, OrioleDB,
-AlloyDB Omni, ParadeDB, Apache Cloudberry, Valkey, DragonflyDB, KeyDB, Garnet,
-FerretDB, ScyllaDB, VictoriaMetrics and Redpanda.
-
-## What is measured, not claimed
-
-A client does not only open a connection. It reads the table list, row counts and
-sizes, indexes and foreign keys, the execution plan, sessions and statistics, and
-all of that comes from each engine's own system catalogue rather than from the
-protocol. The protocol can be identical while the catalogue is completely
-different, so the connection succeeds and the screen opens empty.
-
-Every one of the twenty seven borrowed engines was therefore run through the same
-screens before any number was published. Of the twenty seven, eighteen answered on
-every surface and nine answered in part, usually missing row counts, sizes and the
-monitoring panels. The per engine result, including which screen fails and why, is
-published with the product rather than summarised away.
-
-## Read only by design
-
-Ten of the twenty seven drivers are read only.
-
-Three because their own query language is: Apache Druid, Elasticsearch and
-OpenSearch have no UPDATE and no CREATE TABLE in the grammar at all, so those
-controls are reported as unsupported instead of failing when used.
-
-Seven because Studio only ever reads them. Prometheus speaks PromQL over its HTTP
-API and Studio calls none of the write or admin endpoints. Apache Kafka is read
-only by construction: Studio never produces a message, commits an offset, joins a
-consumer group or creates a topic. The same holds for Neo4j, Qdrant, Oxia and both
-InfluxDB connection types.
+It connects to more than forty database engines, among them PostgreSQL, MySQL,
+MariaDB, Oracle, SQL Server, SQLite, DuckDB, MongoDB, Redis, ClickHouse,
+Elasticsearch, Cassandra and Kafka, and to products that speak one of their
+protocols. What works on each engine, and which ones are read only, is in the
+[list of engines](https://github.com/libredb/libredb-studio/blob/main/docs/DATABASE_PROVIDERS.md).
 
 ## Features
 
@@ -84,6 +48,21 @@ itself never needs to be exposed to the internet.
 
 Your connections, saved queries and audit log live in the app's data folder, so they
 survive restarts and updates.
+
+## Updating from 0.18.2
+
+- Back up the app's data folder first. Studio 2.x stores saved passwords in a form
+  that 0.18.2 cannot read.
+- Until 0.18.2 this app kept connections and saved queries in your browser. Sign in
+  once with that browser after the update, and Studio moves them to the data folder.
+- From this version on, Studio keeps the admin password in the data folder. A new
+  value in the install form no longer changes it.
+
+## Plain HTTP
+
+Runtipi opens the app at `http://<server>:8547`, where a browser refuses a login
+cookie that is marked secure. The app therefore sets `AUTH_COOKIE_SECURE=false`.
+Keep that address inside a network you trust.
 
 ## Links
 

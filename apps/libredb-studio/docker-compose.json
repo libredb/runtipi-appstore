@@ -3,13 +3,21 @@
   "services": [
     {
       "name": "libredb-studio",
-      "image": "libredb/libredb-studio:0.18.2",
+      "image": "libredb/libredb-studio:2.9.0",
       "internalPort": 3000,
       "isMain": true,
       "environment": [
         {
           "key": "ADMIN_PASSWORD",
           "value": "${LIBREDB_STUDIO_ADMIN_PASSWORD}"
+        },
+        {
+          "key": "STORAGE_PROVIDER",
+          "value": "sqlite"
+        },
+        {
+          "key": "AUTH_COOKIE_SECURE",
+          "value": "false"
         }
       ],
       "volumes": [
